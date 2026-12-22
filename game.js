@@ -28,6 +28,7 @@
   let nextDirection = { x: 1, y: 0 };
   let score = 0;
   let best = readBest();
+  let newBestThisGame = false;
   let timer = null;
   let state = "ready";
   let touchStart = null;
@@ -74,6 +75,7 @@
     direction = { x: 1, y: 0 };
     nextDirection = { x: 1, y: 0 };
     score = 0;
+    newBestThisGame = false;
     placeFood();
     updateStats();
     draw();
@@ -120,11 +122,8 @@
     pauseButton.textContent = "Pause";
     startButton.textContent = "Play again";
     setStatus("over");
-    const isBest = score > best;
-    if (isBest) {
-      best = score;
-      saveBest();
-    }
+    const isBest = newBestThisGame;
+    if (isBest) saveBest();
     updateStats();
     showOverlay(
       won ? "Board cleared!" : "Game over",
@@ -150,7 +149,11 @@
     snake.unshift(head);
     if (eating) {
       score += 10;
-      if (score > best) best = score;
+      if (score > best) {
+        best = score;
+        newBestThisGame = true;
+        saveBest();
+      }
       placeFood();
       if (state === "over") return;
       if (score > 0 && score % 50 === 0) {
