@@ -2,10 +2,15 @@ plugins {
     id "com.android.application"
 }
 
-def hasReleaseSigning = System.getenv("ANDROID_KEYSTORE_PATH") != null &&
-        System.getenv("ANDROID_KEYSTORE_PASSWORD") != null &&
-        System.getenv("ANDROID_KEY_ALIAS") != null &&
-        System.getenv("ANDROID_KEY_PASSWORD") != null
+def envValue = { String name ->
+    def value = System.getenv(name)
+    return value == null ? "" : value.trim()
+}
+
+def hasReleaseSigning = !envValue("ANDROID_KEYSTORE_PATH").isEmpty() &&
+        !envValue("ANDROID_KEYSTORE_PASSWORD").isEmpty() &&
+        !envValue("ANDROID_KEY_ALIAS").isEmpty() &&
+        !envValue("ANDROID_KEY_PASSWORD").isEmpty()
 
 android {
     namespace "com.kaiwalyaai.games.snake"
@@ -22,10 +27,10 @@ android {
     if (hasReleaseSigning) {
         signingConfigs {
             release {
-                storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
-                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("ANDROID_KEY_ALIAS")
-                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                storeFile file(envValue("ANDROID_KEYSTORE_PATH"))
+                storePassword envValue("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias envValue("ANDROID_KEY_ALIAS")
+                keyPassword envValue("ANDROID_KEY_PASSWORD")
             }
         }
     }
