@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Play Snake, a free browser arcade game by Kaiwalya.">
+  <title>Snake — Kaiwalya Games</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Kaiwalya Games home">
+      <span class="brand-mark">K</span>
+      <span>KAIWALYA<span class="brand-accent">GAMES</span></span>
+    </a>
+    <nav class="top-links" aria-label="Main navigation">
+      <a href="#how-to-play">How to play</a>
+      <a href="https://kaiwalyaai.com" target="_blank" rel="noreferrer">Kaiwalya AI ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="intro">
+      <div class="eyebrow">ARCADE CLASSIC · 001</div>
+      <h1>Snake<span class="gradient">.</span></h1>
+      <p class="lede">Eat, grow, and don't run into yourself. A clean little arcade game built for keyboard and mobile.</p>
+    </section>
+
+    <section class="layout" aria-label="Snake game">
+      <div class="game-panel">
+        <div class="game-head">
+          <strong>THE PLAYFIELD</strong>
+          <span class="state-pill" id="status"><span class="state-dot"></span> READY</span>
+        </div>
+
+        <div class="board-shell" id="board-shell">
+          <canvas id="game" width="630" height="630" role="img" aria-label="Snake game board. Use arrow keys or WASD to move.">
+            Your browser does not support canvas.
+          </canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <div class="overlay-icon" id="overlay-icon">✳</div>
+              <h2 id="overlay-title">Ready to play?</h2>
+              <p id="overlay-copy">Collect the glowing food, grow your snake, and avoid the walls and your tail.</p>
+              <button class="btn primary" id="overlay-button" type="button">Start game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn primary" id="start-button" type="button">Start game</button>
+          <button class="btn" id="pause-button" type="button" disabled>Pause</button>
+          <button class="btn" id="restart-button" type="button">Restart</button>
+        </div>
+
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button class="control up" data-direction="up" aria-label="Move up" type="button">▲</button>
+          <button class="control left" data-direction="left" aria-label="Move left" type="button">◀</button>
+          <button class="control down" data-direction="down" aria-label="Move down" type="button">▼</button>
+          <button class="control right" data-direction="right" aria-label="Move right" type="button">▶</button>
+        </div>
+        <p class="touch-hint">On a phone, use the direction pad or swipe on the board.</p>
+      </div>
+
+      <aside class="sidebar">
+        <div class="stats">
+          <div class="stat">
+            <small>Score</small>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <small>Best</small>
+            <strong id="best">0</strong>
+          </div>
+          <div class="stat">
+            <small>Length</small>
+            <strong id="length">3</strong>
+          </div>
+        </div>
+
+        <section class="side-card">
+          <h2>Difficulty</h2>
+          <div class="difficulty" role="group" aria-label="Choose difficulty">
+            <button class="btn difficulty-button" data-speed="easy" aria-pressed="false" type="button">Easy</button>
+            <button class="btn difficulty-button" data-speed="normal" aria-pressed="true" type="button">Normal</button>
+            <button class="btn difficulty-button" data-speed="fast" aria-pressed="false" type="button">Fast</button>
+          </div>
+          <p class="muted small gap-top">You can change the speed before starting or after a game ends.</p>
+        </section>
+
+        <section class="side-card" id="how-to-play">
+          <h2>How to play</h2>
+          <p>Guide the snake to the glowing food. Each piece makes your snake longer and adds 10 points. Don't hit the wall or your own body.</p>
+          <div class="key-grid" aria-label="Arrow key controls">
+            <span class="key up">↑</span>
+            <span class="key left">←</span>
+            <span class="key down">↓</span>
+            <span class="key right">→</span>
+          </div>
+          <p class="muted small centered">Arrow keys or W A S D · Space to pause</p>
+        </section>
+
+        <section class="side-card tip-card">
+          <div class="tip-icon">✦</div>
+          <h2>Quick tip</h2>
+          <p>Plan a turn ahead. The longer your snake gets, the more carefully you'll need to move.</p>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Kaiwalya Games</span>
+    <span>Built with curiosity <span class="footer-star">✳</span></span>
+  </footer>
+</body>
+</html>
