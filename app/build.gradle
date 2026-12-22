@@ -1,0 +1,56 @@
+plugins {
+    id "com.android.application"
+}
+
+def hasReleaseSigning = System.getenv("ANDROID_KEYSTORE_PATH") != null &&
+        System.getenv("ANDROID_KEYSTORE_PASSWORD") != null &&
+        System.getenv("ANDROID_KEY_ALIAS") != null &&
+        System.getenv("ANDROID_KEY_PASSWORD") != null
+
+android {
+    namespace "com.kaiwalyaai.games.snake"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.kaiwalyaai.games.snake"
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    if (hasReleaseSigning) {
+        signingConfigs {
+            release {
+                storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
+        release {
+            minifyEnabled false
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.register("printSigningStatus") {
+    doLast {
+        println(hasReleaseSigning ? "Release signing: configured" : "Release signing: not configured (release outputs will be unsigned)")
+    }
+}
