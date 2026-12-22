@@ -42,13 +42,16 @@ jobs:
           sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Prepare optional Play upload key
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/snake-upload-key.jks"
-          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/snake-upload-key.jks" >> "$GITHUB_ENV"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/snake-upload-key.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/snake-upload-key.jks" >> "$GITHUB_ENV"
+          else
+            echo "No upload keystore configured; release outputs will be unsigned."
+          fi
 
       - name: Build APK and AAB
         env:
