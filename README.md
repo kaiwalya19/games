@@ -12,10 +12,9 @@ In the repository, go to **Settings → Pages → Deploy from a branch**, select
 
 ## Game controls
 
-- Desktop: Arrow keys or WASD.
-- Pause/resume: Space bar or Pause button.
-- Mobile: On-screen direction pad or swipe on the board.
-- Difficulty: Easy, Normal or Fast.
+- Browser: Arrow keys or WASD on desktop; the on-screen direction pad or swipes on mobile.
+- Android app: Tap the board to start, pause, resume or retry; swipe on the board to steer.
+- The browser version includes Easy, Normal and Fast difficulty settings.
 - Best score is stored locally on the device/browser.
 
 ## Android app
@@ -24,10 +23,26 @@ The native Android shell loads the same Snake game from local app assets. Gamepl
 
 - Package name: `com.kaiwalyaai.games.snake`
 - App name: Snake by Kaiwalya
-- Minimum Android: 6.0 (API 23)
+- Minimum Android: 7.0 (API 24)
 - Target Android: 16 (API 36)
 - Main source: `app/src/main/java/com/kaiwalyaai/games/snake/MainActivity.java`
 - Bundled game: `app/src/main/assets/game/`
+
+### Build locally
+
+Use the checked-in Gradle Wrapper so local and CI builds use the same Gradle version. Requires JDK 17 and Android SDK Platform 36.
+
+Windows PowerShell:
+
+```powershell
+.\\gradlew.bat :app:assembleDebug :app:assembleRelease :app:bundleRelease
+```
+
+macOS/Linux:
+
+```bash
+./gradlew :app:assembleDebug :app:assembleRelease :app:bundleRelease
+```
 
 ### Build APK and AAB with GitHub Actions
 

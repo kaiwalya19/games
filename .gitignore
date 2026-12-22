@@ -1,0 +1,17 @@
+# Gradle and Android build output
+.gradle/
+**/build/
+
+# Android Studio project-local state
+.idea/
+*.iml
+local.properties
+
+# Signing material and local secrets
+*.jks
+*.keystore
+.env
+
+# OS metadata
+.DS_Store
+Thumbs.db

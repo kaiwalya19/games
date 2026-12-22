@@ -8,6 +8,9 @@ on:
       - "build.gradle"
       - "settings.gradle"
       - "gradle.properties"
+      - "gradle/**"
+      - "gradlew"
+      - "gradlew.bat"
       - ".github/workflows/android-build.yml"
   workflow_dispatch:
 
@@ -31,7 +34,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.13"
+          gradle-version: "9.6.0"
 
       - name: Download Android command-line tools
         shell: bash
@@ -76,7 +79,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          gradle --no-daemon :app:printSigningStatus :app:assembleDebug :app:assembleRelease :app:bundleRelease
+          bash ./gradlew --no-daemon :app:printSigningStatus :app:assembleDebug :app:assembleRelease :app:bundleRelease
 
       - name: Upload Android build outputs
         uses: actions/upload-artifact@v4
